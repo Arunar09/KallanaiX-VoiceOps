@@ -1,8 +1,10 @@
 # KallanaiX VoiceOps — Governed Gemini Live + MCP & Google Meet Bridge
 
-KallanaiX VoiceOps connects **Gemini Multimodal Live (`gemini-3.8-live`)** to a governed **MCP (Model Context Protocol)** server with deterministic pre-execution policy enforcement, **lowest-common-denominator room clearance clamping**, **pre-egress DLP redaction**, **Ed25519 cryptographic receipts**, and **zero-audio session audit logs** (`raw_audio_bytes: 0`).
+> **Repository Disclaimer (Public VoiceOps Sister Repo):**  
+> This repository is a **public sister/edge repository** of **KallanaiX (`KIP`)** dedicated exclusively to the **VoiceOps surface** (the Gemini Multimodal Live WebSocket relay, Streamable HTTP MCP bridge, voice security guardrails, and Google Meet MV3 Chrome Extension).  
+> The core **KallanaiX Platform** (`GEIP` epistemic verification, `MEMEX` organizational memory graph, `DIE/SPU` ingestion engine, full enterprise `KX Gate` / `StructraX` control plane, and Web Console) resides in the private `KIP` repository and is represented here by the lightweight adapter in [`voiceops_server/knowledge_adapter.py`](voiceops_server/knowledge_adapter.py).
 
-> **Note on Repository Scope:** This public repository contains the standalone VoiceOps Gemini Live WebSocket relay, Streamable HTTP MCP server, security guardrails, Google Meet MV3 Chrome Extension (`extensions/meet-voiceops`), and verification suite. KallanaiX Core's private enterprise knowledge engine (`GEIP` / `MEMEX` / `DIE`) is abstracted behind `voiceops_server/knowledge_adapter.py`.
+KallanaiX VoiceOps connects **Gemini Multimodal Live (`gemini-3.8-live`)** to a governed **MCP (Model Context Protocol)** server with deterministic pre-execution policy enforcement, **lowest-common-denominator room clearance clamping**, **pre-egress DLP redaction**, **Ed25519 cryptographic receipts**, and **zero-audio session audit logs** (`raw_audio_bytes: 0`).
 
 ---
 
