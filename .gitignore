@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.voiceops_data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.pytest_cache/
+dist/
+build/
+*.egg-info/

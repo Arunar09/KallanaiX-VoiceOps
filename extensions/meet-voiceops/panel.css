@@ -1,0 +1,183 @@
+#kx-meet-root {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  z-index: 999999;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #e6edf3;
+}
+
+#kx-meet-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(92, 200, 178, 0.45);
+  background: #0d161b;
+  color: #5cc8b2;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+#kx-meet-panel {
+  width: 380px;
+  min-width: 300px;
+  min-height: 280px;
+  max-width: 90vw;
+  max-height: calc(100vh - 90px);
+  resize: both;
+  display: flex;
+  flex-direction: column;
+  background: #0b1318;
+  border: 1px solid #1f333b;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  font-size: 12px;
+}
+
+.kx-m-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #101c22;
+  border-bottom: 1px solid #1f333b;
+  cursor: move;
+  user-select: none;
+}
+
+.kx-m-title {
+  font-weight: 700;
+  color: #5cc8b2;
+  font-size: 13px;
+}
+
+.kx-m-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-bottom: 1px solid #17272e;
+}
+
+.kx-m-btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #28424c;
+  background: #13232a;
+  color: #dbe7ec;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kx-m-btn.primary {
+  background: #5cc8b2;
+  color: #071316;
+  border-color: #5cc8b2;
+}
+
+.kx-m-btn.warn {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #fbbf24;
+}
+
+.kx-m-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #243b44;
+  background: #070e12;
+  color: #e6edf3;
+  font-size: 11.5px;
+}
+
+.kx-m-feed {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 180px;
+}
+
+.kx-m-card {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #101d23;
+  border: 1px solid #1e333c;
+  line-height: 1.45;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.kx-m-card.alert {
+  border-color: rgba(245, 158, 11, 0.65);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.kx-m-card.allow {
+  border-color: rgba(16, 185, 129, 0.65);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.kx-m-card.deny {
+  border-color: rgba(239, 68, 68, 0.72);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.kx-m-card a {
+  color: #5cc8b2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.kx-m-meta {
+  font-size: 10px;
+  color: #8aa2ad;
+  margin-bottom: 3px;
+}
+
+.kx-m-tabs {
+  display: flex;
+  border-bottom: 1px solid #17272e;
+  background: #0d171c;
+}
+
+.kx-m-tab {
+  flex: 1;
+  padding: 6px 8px;
+  border: none;
+  background: transparent;
+  color: #8aa2ad;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.kx-m-tab.active {
+  color: #5cc8b2;
+  border-bottom-color: #5cc8b2;
+}
+
+.kx-m-logline {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: #070e12;
+  border: 1px solid #15252c;
+  word-break: break-word;
+}

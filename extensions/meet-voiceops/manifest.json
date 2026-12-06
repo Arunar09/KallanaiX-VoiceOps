@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "KallanaiX VoiceOps — Meet MCP Bridge",
+  "version": "0.2.0",
+  "description": "Auto-activates on Google Meet to stream live tab audio & captions into KallanaiX VoiceOps & MCP, surface grounded KO citations, and enforce G4 / External Guest guardrails.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabCapture",
+    "offscreen"
+  ],
+  "action": {
+    "default_title": "Enable KallanaiX Tab Audio on this Meet tab"
+  },
+  "host_permissions": [
+    "https://*.run.app/*",
+    "http://localhost:*/*",
+    "http://127.0.0.1:*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "panel.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
