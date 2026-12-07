@@ -1,0 +1,50 @@
+{
+  "kxp_version": "3.2.1",
+  "package_id": "kxp_pkg_20261201_ap_south_edge_01",
+  "origin_domain": {
+    "system": "AnaiX-Mobile-Edge",
+    "device_id": "galaxy-s23-field-sre-01",
+    "room_db_version": 20,
+    "owner_user_id": "arun-70c7",
+    "local_model": "gemma-4-e2b-litert-lm"
+  },
+  "target_domain": {
+    "organization_id": "research-team-4b9e",
+    "workspace_name": "KallanaiX War-Room",
+    "consent_mode": "EXPLICIT_HUMAN_PROMOTION"
+  },
+  "claims": [
+    {
+      "claim_id": "clm_edge_tls_spike_01",
+      "predicate": "FACT",
+      "statement": "Field diagnostic probe from Mumbai edge gateway confirms TLS session-ticket renegotiation burst from legacy batch workers (sync-worker-legacy) preceded Redis pool saturation in ap-south-1b at 08:14 IST.",
+      "confidence": 0.96,
+      "grounding_gates_passed": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K"
+      ],
+      "related_entities": [
+        "api-gateway-auth",
+        "redis-cluster-ap-south",
+        "ap-south-1b",
+        "INC-2026-1019"
+      ]
+    }
+  ],
+  "provenance": {
+    "created_at": "2026-12-01T08:16:40Z",
+    "payload_sha256": "a93d6a141d63b3f02fbc9f98036dc39f25a40241b93b2770992b0ed93f765b1c",
+    "signer_key_id": "ed25519:anaix-field-sre-01",
+    "ed25519_signature": "7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069",
+    "requires_governance_hub_review": true
+  }
+}

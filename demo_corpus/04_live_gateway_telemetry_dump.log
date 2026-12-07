@@ -1,0 +1,8 @@
+2026-12-01T08:14:02.114Z INFO  [edge-proxy][ap-south-1b] req_id=req-88410 route=/api/v1/auth/verify status=200 upstream_ms=72 redis_wait_ms=11
+2026-12-01T08:14:35.409Z WARN  [edge-proxy][ap-south-1b] req_id=req-88419 route=/api/v1/auth/introspect status=200 upstream_ms=489 redis_wait_ms=264 msg="p99 threshold breached (>450ms)"
+2026-12-01T08:15:01.882Z WARN  [api-gateway-auth][ap-south-1b] pool=redis-cluster-ap-south active_conn=9410/10000 wait_queue=312 msg="connection acquisition latency spike"
+2026-12-01T08:15:18.004Z ERROR [api-gateway-auth][ap-south-1b] req_id=req-88442 route=/api/v1/auth/introspect status=503 err=ERR_POOL_EXHAUSTED upstream_ms=1380 retry_count=4
+2026-12-01T08:15:29.517Z ERROR [api-gateway-auth][ap-south-1b] req_id=req-88455 route=/api/v1/mcp/session status=503 err=ERR_POOL_EXHAUSTED upstream_ms=1420 batch_client=sync-worker-legacy
+2026-12-01T08:15:44.910Z WARN  [telemetry-aggregator][asia-south1] window=180s service=api-gateway-auth zone=ap-south-1b p50_ms=310 p99_ms=1420 error_rate=4.8% status=P1_THRESHOLD_EXCEEDED
+2026-12-01T08:16:02.331Z INFO  [kx-policy-monitor][asia-south1] active_constraints=[POL-GW-AUTH-004] cross_region_failover=LOCKED allowed_remediation=[create_p1_incident,enable_rate_limit_shed]
+2026-12-01T08:16:15.702Z ERROR [api-gateway-auth][ap-south-1b] req_id=req-88491 route=/api/v1/auth/verify status=503 err=ERR_POOL_EXHAUSTED active_conn=9985/10000

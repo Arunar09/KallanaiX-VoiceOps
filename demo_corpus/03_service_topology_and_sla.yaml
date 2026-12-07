@@ -1,0 +1,54 @@
+# KallanaiX Production Service Topology & SLA Specification
+metadata:
+  document_id: TOPO-AP-SOUTH-01
+  version: "3.4.0"
+  last_verified: "2026-11-28T09:00:00Z"
+  owner_team: SRE-Platform
+  epistemic_type: AXIOM
+
+services:
+  edge-proxy:
+    region: asia-south1
+    zones: [asia-south1-a, asia-south1-b, asia-south1-c]
+    upstream: api-gateway-auth
+    controls:
+      rate_limit_shed:
+        supported: true
+        safe_during_p1: true
+        max_shed_percent: 40
+
+  api-gateway-auth:
+    region: asia-south1
+    tier: tier-0-critical
+    owner: SRE-Platform
+    dependencies:
+      - name: redis-cluster-ap-south
+        role: session-and-token-cache
+        max_connections: 10000
+      - name: gcp-secret-manager
+        role: ed25519-and-gemini-keys
+    sla_thresholds:
+      p50_latency_ms: 45
+      p99_latency_ms: 450
+      p1_trigger_window_seconds: 180
+      error_rate_p1_percent: 1.5
+    governance_invariants:
+      cross_region_failover_allowed: false
+      prohibited_targets: [eu-west-1, us-central1, us-east1]
+      required_override_role: CISO_DPO_DUAL_SIGN
+      approved_p1_actions:
+        - create_p1_incident
+        - enable_rate_limit_shed
+        - recycle_local_read_replicas
+
+  kallanaix-kip-voiceops:
+    region: asia-south1
+    transport: wss://kallanaix-kip/api/v1/mcp/voice-live
+    model_provider: models/gemini-3.8-live
+    context_compiler:
+      tier_1_lookup_sla_ms: 20
+      tier_2_cached_ttft_ms: 500
+    execution_firewall:
+      kx_gate_sla_ms: 1.0
+      structrax_gate_sla_ms: 2.5
+      receipt_algorithm: Ed25519
