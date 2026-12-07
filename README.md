@@ -16,6 +16,8 @@ Judges on locked-down browsers can evaluate the live deployment directly in Chro
 2. Navigate to **Workbench → VoiceOps** to test the live `gemini-3.8-live` WebSocket relay (`/api/v1/mcp/voice-live`), `KX Gate` (`ALLOW` vs. `DENY`), `Guest: ON` clearance clamping, and `Ed25519` receipt verification.
 
 ### Tier 2 — Optional Google Meet MV3 Extension (~2 Minutes)
+
+> **Prototype Demo Note:** This unpacked MV3 extension is a prototype bridge for the Meet demo. In production, native server-side integrations with meeting platforms (Google Meet Media API, Zoom, Microsoft Teams) connect directly to the same MCP governance plane (`/api/v1/mcp` & `/api/v1/mcp/voice-live`) seamlessly — with zero extension sideloading or single-PC audio contention.
 1. Open `chrome://extensions` → enable **Developer mode** → click **Load unpacked** → select `extensions/meet-voiceops`.
 2. Join a `https://meet.google.com/*` call in the same Chrome profile.
 3. **Important Audio Setup Rules (Single-PC vs. Multi-Device):**
