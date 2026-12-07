@@ -55,3 +55,9 @@ curl -s http://127.0.0.1:8010/api/v1/mcp \
 - **Pre-Egress DLP:** `redact_sensitive_egress` scrubs API keys, AWS keys, JWTs, emails, and phone numbers before any data leaves to Gemini Live or MCP responses.
 - **Deterministic Policy Gate (`voiceops_server/knowledge_adapter.py`):** Evaluates `DESTRUCTIVE` / policy-violating actions deterministically (`DENIED` + signed receipt), dispatches `create_p1_incident` when configured (`GITHUB_INCIDENT_REPO` + `GITHUB_TOKEN` or webhook), and fails honestly with `INTEGRATION_MISSING` when an external bridge is unconfigured.
 - **Zero-Audio Compliance:** `VoiceSessionAuditStore` records only session metadata (`raw_audio_bytes: 0`, `raw_transcript_chars: 0`).
+
+---
+
+## Repository Knowledge Folders
+- **`sample_knowledge/` (4 Markdown files):** Lightweight runtime fixtures loaded directly by [`voiceops_server/knowledge_adapter.py`](voiceops_server/knowledge_adapter.py) when running the standalone MCP server and `pytest` suite locally without KIP Core (includes `00_public_sre_overview.md` for `Public` clearance clamping).
+- **`demo_corpus/` (6 multi-format files):** Raw Warroom ingestion corpus (`.md`, `.yaml`, `.log`, `.kxp.json`) provided for manual multi-format upload/ingestion testing in the KallanaiX Web Console (`KIP`); not read directly by `knowledge_adapter.py`.
