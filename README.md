@@ -23,7 +23,6 @@ Judges on locked-down browsers can evaluate the live deployment directly in Chro
    - **Recommended modes:**
      - **Real call with remote/mobile participants:** Keep **`Tab: ON` + `Mic: OFF`** on the bridge PC.
      - **Solo local-mic test in Meet:** Use **headphones** with **`Mic: ON` + `Tab: OFF`** (or mute Meet's mic).
-     - **Pre-recorded clips on PC:** Route audio via a Virtual Audio Cable with **`Tab: ON` + `Mic: OFF`**.
 
 ### Tier 3 — Local Standalone Server & Pytest Suite (~30 Seconds)
 
